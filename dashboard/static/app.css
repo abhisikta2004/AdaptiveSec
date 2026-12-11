@@ -1,0 +1,141 @@
+:root {
+  --paper: #f3efe6;
+  --card: #fffdf8;
+  --ink: #1d1a16;
+  --muted: #5e574e;
+  --line: #ddd4c6;
+  --accent: #8d3b2f;
+  --accent-ink: #fff8f4;
+  --ok: #1f5c40;
+  --warn: #8a5a12;
+  --danger: #8d2f2f;
+  --shadow: 0 12px 30px rgba(40, 32, 22, 0.06);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { width: 100%; }
+body { margin: 0; width: 100%; overflow-x: hidden; }
+p, h1, h2, h3, td, th, pre, .status, .muted, .warn, .error, label {
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { font-family: Palatino, "Iowan Old Style", serif; font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+label { display: grid; gap: 0.3rem; font-size: 0.92rem; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+}
+textarea { min-height: 8rem; resize: vertical; }
+.muted { color: var(--muted); }
+.eyebrow { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; color: var(--accent); }
+.error { color: var(--danger); }
+.status { color: var(--muted); }
+.warn { color: var(--warn); }
+
+.login-view {
+  width: min(100%, 960px);
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-content: start;
+  justify-content: center;
+  padding: 1.25rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.card > * { min-width: 0; max-width: 100%; }
+.health { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.health li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.health li span:last-child { text-align: right; }
+.health details { font-size: 0.82rem; color: var(--muted); }
+.health details p { margin: 0.35rem 0 0; }
+
+.app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  width: 100%;
+}
+aside {
+  border-right: 1px solid var(--line);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background: #ebe4d8;
+}
+nav { display: grid; gap: 0.35rem; }
+nav button { text-align: left; background: transparent; color: var(--ink); border: 0; }
+nav button.active { background: var(--card); }
+aside #logout { margin-top: auto; }
+main {
+  min-width: 0;
+  padding: 1.25rem 1.25rem 2.5rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; }
+.metric { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem; }
+.metric span { display: block; color: var(--muted); font-size: 0.8rem; }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.92rem; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 0.45rem 0.5rem; vertical-align: top; }
+.bars { display: grid; gap: 0.4rem; min-width: 0; }
+.bar { display: grid; grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; min-width: 0; }
+.bar i { display: block; height: 0.7rem; background: var(--accent); border-radius: 99px; }
+pre {
+  white-space: pre-wrap;
+  background: #1d1a16;
+  color: #f3efe6;
+  padding: 0.8rem;
+  border-radius: 8px;
+  overflow: auto;
+}
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+  aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  nav { display: flex; flex-wrap: wrap; }
+  nav button { width: auto; }
+  aside #logout { margin-top: 0; }
+}
+@media (min-width: 900px) and (min-height: 820px) {
+  .login-view { align-content: center; }
+}

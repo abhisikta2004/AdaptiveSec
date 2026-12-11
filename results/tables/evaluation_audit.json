@@ -1,0 +1,38 @@
+{
+  "environment": {
+    "operating_system": "macOS-13.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M2",
+    "ram_bytes": 8589934592,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "packages": {
+      "cryptography": "50.0.2",
+      "xgboost": "3.4.1",
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.5",
+      "minio": "7.2.20"
+    },
+    "timer": "time.perf_counter",
+    "repetitions": 20,
+    "warmup_runs_excluded": 2,
+    "file_size_definition": "100 KB is 100*1024 bytes. 1 MB and larger sizes are powers of 1024.",
+    "throughput_definition": "MB/s uses 10^6 bytes per MB and the mean encryption time."
+  },
+  "audit": {
+    "sensitivity_artifacts_present": false,
+    "risk_artifacts_present": true,
+    "rba_feature_table_present": true,
+    "rba_feature_table": "/Users/abhisiktamaitra/Documents/ism_encryption/AdaptiveSec_G4_Final/datasets/processed/rba_features.csv",
+    "rba_report_present": true,
+    "verified_enron_holdout_present": false,
+    "reason_no_enron_holdout": "The annotation table has no verified rows, and enron_annotation_reviewed.csv contains only empty human_label values with label_status Unverified. Suggested labels are not a test set.",
+    "aes_gcm": "security.crypto.encrypt_aes_gcm / decrypt_aes_gcm via cryptography AESGCM",
+    "minio": "storage.minio_store.MinioCipherStore",
+    "static_policy": "security.policy.static_decision",
+    "rule_policy": "ml.sensitivity_rules.rule_estimate",
+    "uaspo": "security.policy.optimize",
+    "labeled_policy_test_cases_present": false,
+    "uaspo_ablation_implemented": false
+  }
+}

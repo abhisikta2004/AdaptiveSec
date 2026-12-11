@@ -1,0 +1,22 @@
+services:
+  minio:
+    # Docker Hub no longer publishes minio/minio, and quay.io/minio/minio rejects anonymous pulls.
+    # SILO is a MinIO-compatible server that still accepts MINIO_ROOT_USER and the S3 API used by the minio Python client.
+    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: adaptivesec
+      MINIO_ROOT_PASSWORD: adaptivesec-secret-change-me
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  minio_data:

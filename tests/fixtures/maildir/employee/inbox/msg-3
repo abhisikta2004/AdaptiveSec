@@ -1,0 +1,7 @@
+From: security@example.com
+To: owner@example.com
+Subject: Credential handling
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The passphrase and private key for the bank account recovery procedure must stay with the owner.

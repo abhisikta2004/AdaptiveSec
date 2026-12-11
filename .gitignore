@@ -1,0 +1,37 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/
+.env
+.DS_Store
+
+# Local application state and key material
+data/
+secrets/
+*.db
+*.sqlite3
+
+# Trained artifacts and measured outputs are regenerated locally.
+models/*.joblib
+models/*.json
+results/*.csv
+results/*.json
+results/figures/*.png
+
+# Research datasets are local and must not be committed.
+datasets/enron/**
+datasets/rba/**
+datasets/processed/**
+!datasets/enron/.gitkeep
+!datasets/rba/.gitkeep
+!datasets/processed/.gitkeep
+
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
